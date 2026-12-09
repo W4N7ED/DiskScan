@@ -52,4 +52,6 @@ fn main() -> eframe::Result<()> {
         options,
         Box::new(move |cc| Ok(Box::new(app::DiskScanApp::new(cc, cli_target, autostart)))),
     )
+    // Sans console, une erreur de démarrage passerait inaperçue : on l'affiche.
+    .inspect_err(|e| win::error_box(&format!("DiskScan n'a pas pu démarrer.\n\n{e}")))
 }

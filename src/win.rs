@@ -16,6 +16,13 @@ extern "system" {
 #[link(name = "user32")]
 extern "system" {
     fn MonitorFromPoint(pt: Point, flags: u32) -> isize;
+    fn MessageBoxW(hwnd: isize, text: *const u16, caption: *const u16, kind: u32) -> i32;
+}
+
+/// Boîte de message d'erreur, indépendante de la fenêtre de l'app.
+pub fn error_box(text: &str) {
+    const MB_ICONERROR: u32 = 0x10;
+    unsafe { MessageBoxW(0, wide(text).as_ptr(), wide("DiskScan").as_ptr(), MB_ICONERROR) };
 }
 
 #[link(name = "kernel32")]

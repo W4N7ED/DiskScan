@@ -1,6 +1,6 @@
 # DiskScan — Analyseur d'espace disque (Rust)
 
-Deuxième outil de la suite d'administration système après [NetScan](https://github.com/W4N7ED/NetScan) : même pile, même design, en un seul exécutable Windows (aucun runtime à installer, aucun droit administrateur requis).
+Deuxième outil de la suite d'administration système après [NetScan](https://github.com/W4N7ED/NetScan) : même pile, même design, en un seul exécutable Windows (aucun runtime à installer, aucun droit administrateur requis). Fonctionne aussi sur Windows Server et sans carte graphique (serveur, VM, Bureau à distance) grâce au rendu logiciel de DirectX 12.
 
 ## Fonctionnalités
 

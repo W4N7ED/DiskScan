@@ -53,9 +53,11 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
-    // L'exe ne garde que le nom de son fichier de débogage, pas le chemin du PC qui l'a compilé.
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+        // L'exe ne garde que le nom de son fichier de débogage, pas le chemin du PC qui l'a compilé.
         println!("cargo:rustc-link-arg-bins=/PDBALTPATH:%_PDB%");
+        // Pas de dépendance à VCRUNTIME140.dll, absente d'un Windows Server neuf.
+        static_vcruntime::metabuild();
     }
     let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap());
     let ico = out.join("diskscan.ico");
